@@ -568,14 +568,6 @@ input[type="checkbox"]:checked ~ .custom-control::after {
     background-color: var(--theme-toggle-btn-hover-bg-color);
 }
 
-.combined-coin-group {
-    margin-bottom: 0.5rem;
-}
-
-.combined-coin-group p {
-    margin-top: 0;
-}
-
 #footer-theme-credit {
     display: none;
 }
@@ -1087,7 +1079,7 @@ input:checked + .slider::after {
     .settings-columns {
         display: grid;
         grid-template-areas: "left-col right-col";
-        grid-template-columns: minmax(150px, auto) 220px;
+        grid-template-columns: minmax(200px, auto) 220px;
         gap: 1.5rem;
         align-items: start;
     }

@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  
   const colorPalettes = [
     { name: "Navideño", className: "theme-christmas", fixed: true, monthRange: [11, 11], dayRange: null, lastDaysOfMonth: -1, hourRange: null, viewportTarget: "desktop" },
     { name: "Fiesta Patrias", className: "theme-fiesta-patrias", fixed: true, monthRange: [8, 8], dayRange: null, lastDaysOfMonth: -1, hourRange: null, viewportTarget: "desktop" },
@@ -71,7 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getMatchingFixedTheme(currentDate, disableFixedThemes) {
     if (disableFixedThemes) return null;
-
     const currentMonth = currentDate.getMonth();
     const currentYear = currentDate.getFullYear();
     const currentDayOfMonth = currentDate.getDate();
@@ -83,7 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (palette.fixed) {
         let matches = true;
         let specificityScore = 0;
-
         if (palette.monthRange) {
           const [startMonth, endMonth] = palette.monthRange;
           if (currentMonth < startMonth || currentMonth > endMonth) {
@@ -92,7 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
             specificityScore += 1;
           }
         }
-
         if (matches) {
           if (palette.lastDaysOfMonth !== -1 && palette.lastDaysOfMonth !== null) {
             const totalDaysInMonth = getDaysInMonth(currentYear, currentMonth);
@@ -111,7 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           }
         }
-
         if (matches && palette.hourRange) {
           const [startHour, endHour] = palette.hourRange;
           if (currentHourOfDay < startHour || currentHourOfDay > endHour) {
@@ -120,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
             specificityScore += 8;
           }
         }
-
         if (matches && specificityScore > highestSpecificityScore) {
           highestSpecificityScore = specificityScore;
           bestMatch = palette;
@@ -153,7 +149,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderUrlThemes() {
     urlThemeButtonsContainer.innerHTML = '';
     const urlAvailableThemes = colorPalettes.filter(p => p.availability?.availableByUrl && p.viewportTarget === 'desktop');
-
     urlAvailableThemes.sort((a, b) => (a.availability?.urlOrder || 999) - (b.availability?.urlOrder || 999));
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -165,24 +160,18 @@ document.addEventListener("DOMContentLoaded", () => {
       button.textContent = theme.name;
       button.classList.add('theme-url-btn');
       button.dataset.urlOrder = theme.availability.urlOrder;
+      
+      const isActiveByUrl = currentTemaUrl && parseInt(currentTemaUrl) === theme.availability.urlOrder;
+      const isActiveByCurrentTheme = currentPalette && currentPalette.className === theme.className;
 
-      if (currentTemaUrl && parseInt(currentTemaUrl) === theme.availability.urlOrder && !isOffParamPresent) {
+      const currentDate = new Date();
+      const activeFixedTheme = getMatchingFixedTheme(currentDate, isOffParamPresent);
+
+      if ((isActiveByUrl || isActiveByCurrentTheme) && !activeFixedTheme) {
         button.classList.add('active');
       }
-
       urlThemeButtonsContainer.appendChild(button);
     });
-
-    const closeThemeButton = document.createElement('button');
-    closeThemeButton.textContent = 'Cerrar Tema Url';
-    closeThemeButton.classList.add('theme-url-btn', 'clear-url-theme-btn');
-    closeThemeButton.addEventListener('click', () => {
-      updateUrlParameter('tema', null); 
-      updateUrlParameter('off', null);  
-      updateUrlParameter('menu', null); 
-      checkViewportAndThemes(); 
-    });
-    urlThemeButtonsContainer.appendChild(closeThemeButton);
   }
 
   function checkViewportAndThemes() {
@@ -192,22 +181,20 @@ document.addEventListener("DOMContentLoaded", () => {
     let resolvedPalette = null;
 
     const isDesktopViewport = window.innerWidth >= 1280;
-    const menuParam = urlParams.get("menu"); 
-    const isMenuLista = menuParam === "lista";
+    const shouldShowMenu = isDesktopViewport;
     
     const isFixedThemeConfiguredForDate = getMatchingFixedTheme(currentDate, false) !== null;
 
-    if (isDesktopViewport && isMenuLista && isFixedThemeConfiguredForDate) {
+    if (shouldShowMenu && isFixedThemeConfiguredForDate) {
         seasonalThemeSection.style.display = 'flex';
-        seasonalThemeToggle.checked = !disableFixedThemes; // Invertir el checked para que "ON" signifique temas fijos activos
+        seasonalThemeToggle.checked = !disableFixedThemes; 
     } else {
         seasonalThemeSection.style.display = 'none';
         seasonalThemeToggle.checked = false;
     }
 
-    if (isDesktopViewport && isMenuLista) {
+    if (shouldShowMenu) {
         urlThemesSection.style.display = 'block';
-        renderUrlThemes(); 
     } else {
         urlThemesSection.style.display = 'none';
     }
@@ -234,9 +221,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const relevantPalettes = getEffectivePalettes(viewportTarget, true);
-
       const temaParam = urlParams.get("tema"); 
-      if (temaParam && temaParam !== "lista" && !isNaN(parseInt(temaParam))) {
+      if (temaParam && !isNaN(parseInt(temaParam))) {
         const requestedUrlOrder = parseInt(temaParam);
         const selectedThemeFromUrl = relevantPalettes.find(
           (p) => p.availability?.availableByUrl && p.availability?.urlOrder === requestedUrlOrder
@@ -262,8 +248,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const defaultPalettes = relevantPalettes.filter(p => p.availability?.availableByDefault);
         if (defaultPalettes.length > 0) {
           resolvedPalette = defaultPalettes[0];
-        } else {
-          resolvedPalette = null;
         }
       }
     }
@@ -275,33 +259,27 @@ document.addEventListener("DOMContentLoaded", () => {
       footerThemeCredit.textContent = "";
       applyLightDarkMode(initialLightDarkMode, false);
     }
+
+    if (shouldShowMenu) renderUrlThemes();
   }
 
   paletteToggleBtn.addEventListener("click", () => {
     if (window.innerWidth < 1024) return;
-
     const currentDate = new Date();
     const urlParams = new URLSearchParams(window.location.search);
     const disableFixedThemes = urlParams.get("off") === 'true';
-
     if (getMatchingFixedTheme(currentDate, disableFixedThemes) && !disableFixedThemes) return;
 
     const viewportTarget = window.innerWidth >= 1280 ? "desktop" : "laptop";
     const palettesToCycle = getEffectivePalettes(viewportTarget, false);
-
     if (palettesToCycle.length === 0) return;
 
-    let currentIndex = palettesToCycle.findIndex(p => p.className === currentPalette.className);
-    if (currentIndex === -1) {
-      currentIndex = -1;
-    }
-
+    let currentIndex = palettesToCycle.findIndex(p => p.className === currentPalette?.className);
     const nextIndex = (currentIndex + 1) % palettesToCycle.length;
     const nextPalette = palettesToCycle[nextIndex];
     applyPalette(nextPalette, true);
 
     updateUrlParameter('tema', null);
-    updateUrlParameter('menu', null);
     checkViewportAndThemes(); 
   });
 
@@ -311,10 +289,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   seasonalThemeToggle.addEventListener('change', () => {
-    if (seasonalThemeToggle.checked) { // Si el toggle está "ON" (visual ON) -> Temas fijos ACTIVOS
-      updateUrlParameter('off', null); // Eliminar el parámetro 'off'
-    } else { // Si el toggle está "OFF" (visual OFF) -> Temas fijos DESACTIVADOS
-      updateUrlParameter('off', 'true'); // Establecer off=true
+    if (seasonalThemeToggle.checked) { 
+      updateUrlParameter('off', null); 
+    } else { 
+      updateUrlParameter('off', 'true'); 
     }
     checkViewportAndThemes();
   });
@@ -324,7 +302,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (clickedButton && !clickedButton.classList.contains('clear-url-theme-btn')) { 
       const urlOrder = clickedButton.dataset.urlOrder;
       updateUrlParameter('tema', urlOrder); 
-      updateUrlParameter('menu', null); 
       checkViewportAndThemes();
     }
   });
