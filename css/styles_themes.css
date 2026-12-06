@@ -1,0 +1,145 @@
+@charset "utf-8";
+:root {
+    /* Colores base */
+    --body-text-color: #0060e6;
+    --balanza-fill: #bbdefb;
+    --balanza-stroke: #90caf9;
+    --vidrios-fill:#e3f2fd;
+    --vidrios-stroke: var(--balanza-stroke);
+
+    --icono-moneda_resultado-fill: rgb(222, 201, 63);
+    --icono-moneda_resultado-stroke: currentColor;
+    --coin-stroke-hover: red;
+
+    --btn-color: var(--body-text-color);
+    --btn-color-fill: white;
+    --btn-color-hover: var(--balanza-stroke);
+    --btn-color-fill-hover: var(--body-text-color);
+
+    --modal-header-color: var(--body-text-color);
+    --modal-header-color-fill: var(--balanza-fill);
+    --modal-color-fill: var(--vidrios-fill);
+
+    --btn-modal-color-stroke:var(--balanza-stroke);
+    --btn-modal-color-stroke-hover:var(--balanza-fill);
+    --btn-modal-color-stroke-active:var(--balanza-stroke);
+    --btn-modal-color-stroke-active-hover:var(--balanza-fill);
+    --btn-modal-color-fill:transparent;
+    --btn-modal-color-fill-hover:white;
+    --btn-modal-color-active-fill:var(--balanza-stroke);
+    --btn-modal-color-active-fill-hover:var(--body-text-color);
+    
+    --btn-modal-color:var(--body-text-color);
+    --btn-modal-color-hover:var(--body-text-color);
+    --btn-modal-color-active:darkblue;
+    --btn-modal-color-active-hover:darkslateblue;
+
+    /* Fondo de escritorio por partes */
+    --body-striped-bg-color-1: rgb(141, 155, 195);
+    /* Reemplazar color (--body-striped-bg-color-1) en Fill svg de --desktop-body-bg-image-part-1*/
+    --desktop-body-bg-image-part-1:  linear-gradient(135deg, transparent 0%, transparent 20%, var(--body-striped-bg-color-1) 20%, var(--body-striped-bg-color-1) 30%, transparent 30%, transparent 70%, var(--body-striped-bg-color-1) 70%, var(--body-striped-bg-color-1) 80%, transparent 80%, transparent 100%);
+    --desktop-body-bg-size-part-1: 50px 50px;
+    --desktop-body-bg-position-part-1: left top;
+    --desktop-body-bg-repeat-part-1: repeat;
+
+    --body-striped-bg-color-part-2: #e0e0e0;
+    --desktop-body-bg-image-part-2: linear-gradient(135deg, var(--body-striped-bg-color-part-2) 0%, transparent 40%, transparent 60%, var(--body-striped-bg-color-part-2) 100%);
+    --desktop-body-bg-size-part-2: 100%;
+    --desktop-body-bg-position-part-2: center;
+    --desktop-body-bg-repeat-part-2: no-repeat;
+
+    /* Fondo de escritorio */
+    --body-bg-color: #f3f4f6;
+    --desktop-body-bg-image: var(--desktop-body-bg-image-part-1), var(--desktop-body-bg-image-part-2);
+    --desktop-body-bg-size: var(--desktop-body-bg-size-part-1), var(--desktop-body-bg-size-part-2);
+    --desktop-body-bg-position: var(--desktop-body-bg-position-part-1), var(--desktop-body-bg-position-part-2);
+    --desktop-body-bg-repeat: var(--desktop-body-bg-repeat-part-1), var(--desktop-body-bg-repeat-part-2);
+
+    --reflejo: url('data:image/svg+xml;charset=UTF-8, <svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg"><path d="M70 0 h20 l-20 50 h-20 Z M60 0 h5 l-20 50 h-5 Z" fill="rgba(255,255,255,0.75)" stroke="none" stroke-width="0" /></svg>');
+}
+
+html.theme-christmas {
+    /* Colores base */
+    --body-text-color: #c62828;
+    --balanza-fill: #c62828;
+    --balanza-stroke: #9e0b0b;
+    --vidrios-fill:#f3f4f6;
+    --vidrios-stroke: #ef9a9a;
+    
+    --icono-moneda_resultado-fill: rgb(222, 201, 63);
+    --icono-moneda_resultado-stroke: currentColor;
+    --coin-stroke-hover: rgb(222, 201, 63);
+
+    --btn-color: var(--body-text-color);
+    --btn-color-fill: white;
+    --btn-color-hover: var(--vidrios-stroke);
+    --btn-color-fill-hover: var(--body-text-color);
+
+    --modal-header-color: var(--body-text-color);
+    --modal-header-color-fill: #ffcdd2;
+    --modal-color-fill: var(--vidrios-fill);
+
+    --btn-modal-color-stroke:var(--vidrios-stroke);
+    --btn-modal-color-stroke-hover:var(--modal-header-color-fill);
+    --btn-modal-color-stroke-active:var(--vidrios-stroke);
+    --btn-modal-color-stroke-active-hover:var(--modal-header-color-fill);
+    --btn-modal-color-fill:transparent;
+    --btn-modal-color-fill-hover:var(--modal-header-color-fill);
+    --btn-modal-color-active-fill:var(--vidrios-stroke);
+    --btn-modal-color-active-fill-hover:var(--body-text-color);
+    
+    --btn-modal-color:var(--body-text-color);
+    --btn-modal-color-hover:var(--body-text-color);
+    --btn-modal-color-active:white;
+    --btn-modal-color-active-hover:#5d001e;
+
+    /* Fondo de escritorio */
+    --body-bg-color: #f3f4f6;
+    --desktop-body-bg-image: url("../img/svg/navidad1.svg");
+    --desktop-body-bg-size: 300px;
+    --desktop-body-bg-position: left top;
+    --desktop-body-bg-repeat: repeat;
+}
+
+html.theme-fiesta-patrias {
+    /* Colores base */
+    --body-text-color: #0032A0;
+    --balanza-fill: #DA291C;
+    --balanza-stroke: #9e0b0b;
+    --vidrios-fill:#bfdbfe;
+    --vidrios-stroke: var(--balanza-stroke);
+    
+    --icono-moneda_resultado-fill: rgb(222, 201, 63);
+    --icono-moneda_resultado-stroke: currentColor;
+    --coin-stroke-hover: white;
+
+    --btn-color: white;
+    --btn-color-fill: #DA291C;
+    --btn-color-hover: #0032A0;
+    --btn-color-fill-hover: white;
+
+    --modal-header-color: white;
+    --modal-header-color-fill: #0032A0;
+    --modal-color-fill: #002266;
+
+    --btn-modal-color-stroke:var(--balanza-stroke);
+    --btn-modal-color-stroke-hover:var(--balanza-fill);
+    --btn-modal-color-stroke-active:var(--balanza-stroke);
+    --btn-modal-color-stroke-active-hover:var(--balanza-fill);
+    --btn-modal-color-fill:transparent;
+    --btn-modal-color-fill-hover:white;
+    --btn-modal-color-active-fill:var(--balanza-stroke);
+    --btn-modal-color-active-fill-hover:var(--body-text-color);
+    
+    --btn-modal-color:white;
+    --btn-modal-color-hover:#5d001e;
+    --btn-modal-color-active:white;
+    --btn-modal-color-active-hover:white;
+
+    /* Fondo de escritorio */
+    --body-bg-color: #f3f4f6;
+    --desktop-body-bg-image: url(../img/18Sept/guasa2.png), url(../img/18Sept/guaso2.png), url(../img/18Sept/18_fondo.jpg);
+    --desktop-body-bg-size: 50vh, 50vh, cover;
+    --desktop-body-bg-position: left bottom, right bottom, center top;
+    --desktop-body-bg-repeat: no-repeat, no-repeat;
+}

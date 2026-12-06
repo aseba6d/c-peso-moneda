@@ -1,311 +1,132 @@
 document.addEventListener("DOMContentLoaded", () => {
-  
-  const colorPalettes = [
-    { name: "Navideño", className: "theme-christmas", fixed: true, monthRange: [11, 11], dayRange: null, lastDaysOfMonth: -1, hourRange: null, viewportTarget: "desktop" },
-    { name: "Fiesta Patrias", className: "theme-fiesta-patrias", fixed: true, monthRange: [8, 8], dayRange: null, lastDaysOfMonth: -1, hourRange: null, viewportTarget: "desktop" },
-    { name: "Azul", className: "theme-blue", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 1 }, viewportTarget: "laptop" },
-    { name: "Rojo", className: "theme-red", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 2 }, viewportTarget: "laptop" },
-    { name: "Verde", className: "theme-green", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 3 }, viewportTarget: "laptop" },
-    { name: "Violeta", className: "theme-violet", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 4 }, viewportTarget: "laptop" },
-    { name: "Rosado", className: "theme-rosado", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 5 }, viewportTarget: "laptop" },
-    { name: "Naranja", className: "theme-naranja", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 6 }, viewportTarget: "laptop" },
-    { name: "Cafe", className: "theme-cafe", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 7 }, viewportTarget: "laptop" },
-    { name: "Yoamero", className: "theme-yoamero", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 1 }, viewportTarget: "desktop" },
-    { name: "Yoamero/Liliana", className: "theme-yoamero-lily", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 2, availableByUrl: true, urlOrder: 1 }, viewportTarget: "desktop" },
-    { name: "Yoamero/Sebastían", className: "theme-yoamero-sebastian", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 3, availableByUrl: true, urlOrder: 2 }, viewportTarget: "desktop" },
-    { name: "Yoamero/Elisa", className: "theme-yoamero-elisa", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 4, availableByUrl: true, urlOrder: 3 }, viewportTarget: "desktop" },
-    { name: "Yoamero/Jair", className: "theme-yoamero-jair", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 5, availableByUrl: true, urlOrder: 4 }, viewportTarget: "desktop" },
-    { name: "Yoamero/Emily", className: "theme-yoamero-emily", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByDefault: true, defaultOrder: 6, availableByUrl: true, urlOrder: 5 }, viewportTarget: "desktop" },
-    { name: "Yoamero/Charlotte", className: "theme-yoamero-charlotte", fixed: false, monthRange: null, dayRange: null, lastDaysOfMonth: -1, hourRange: null, availability: { availableByUrl: true, urlOrder: 6 }, viewportTarget: "desktop" }
+  // Configuración única de temas fijos basados en fechas y horas
+  const seasonalPalettes = [
+    {
+      name: "Navideño",
+      className: "theme-christmas",
+      monthRange: [11, 11], // El Mes - 1 (ejemplo: 11 (12 - 1) = Diciembre)
+      dayRange: null,
+      lastDaysOfMonth: -1,
+      hourRange: null
+    },
+    {
+      name: "Fiestas Patrias",
+      className: "theme-fiesta-patrias",
+      monthRange: [8, 8], // Septiembre
+      dayRange: null,
+      lastDaysOfMonth: -1,
+      hourRange: null
+    }
   ];
 
   const htmlElement = document.documentElement;
-  const paletteToggleBtn = document.getElementById("palette-toggle-btn");
-  const themeToggleBtn = document.getElementById("theme-toggle");
-  const themeToggleDarkIcon = document.getElementById("theme-toggle-dark-icon");
-  const themeToggleLightIcon = document.getElementById("theme-toggle-light-icon");
-  const footerThemeCredit = document.getElementById("footer-theme-credit");
-  const seasonalThemeSection = document.getElementById("seasonal-theme-section");
-  const seasonalThemeToggle = document.getElementById("seasonal-theme-toggle");
-  const urlThemesSection = document.getElementById("url-themes-section");
-  const urlThemeButtonsContainer = urlThemesSection.querySelector(".theme-url-buttons-container");
 
-  let currentPalette = null;
-
+  /**
+   * Elimina todas las clases de temas estacionales del elemento raíz (<html>).
+   */
   function removeAllThemeClasses() {
-    colorPalettes.forEach((palette) => {
+    seasonalPalettes.forEach((palette) => {
       htmlElement.classList.remove(palette.className);
     });
   }
 
-  function applyPalette(palette, saveToStorage = false) {
-    removeAllThemeClasses();
-    htmlElement.classList.add(palette.className);
-    currentPalette = palette;
-    if (saveToStorage) {
-      localStorage.setItem("lastSelectedPalette", palette.className);
-    }
-    footerThemeCredit.textContent = window.innerWidth >= 1280 ? `Tema: ${palette.name}` : "";
-
-    const currentLightDarkMode =
-      localStorage.getItem("color-theme-small-viewport") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    applyLightDarkMode(currentLightDarkMode, false);
-  }
-
-  function applyLightDarkMode(theme, saveToLocalStorage = true) {
-    htmlElement.classList.toggle("dark", theme === "dark");
-    if (saveToLocalStorage) {
-      localStorage.setItem("color-theme-small-viewport", theme);
-    }
-    updateThemeIcons(theme);
-  }
-
-  function updateThemeIcons(currentTheme) {
-    themeToggleLightIcon.style.display = currentTheme === "dark" ? "block" : "none";
-    themeToggleDarkIcon.style.display = currentTheme === "dark" ? "none" : "block";
-  }
-
+  /**
+   * Calcula la cantidad total de días en un mes y año específicos.
+   * @param {number} year - Año completo (ej. 2026)
+   * @param {number} month - Mes indexado en 0 (0 = Enero, 11 = Diciembre)
+   * @returns {number} Cantidad de días en el mes
+   */
   function getDaysInMonth(year, month) {
     return new Date(year, month + 1, 0).getDate();
   }
 
-  function getMatchingFixedTheme(currentDate, disableFixedThemes) {
-    if (disableFixedThemes) return null;
+  /**
+   * Evalúa la fecha y hora actual para encontrar el tema estacional más específico.
+   * @param {Date} currentDate - Objeto Date con la fecha y hora a evaluar
+   * @returns {Object|null} El objeto del tema coincidente o null si no aplica ninguno
+   */
+  function getMatchingDateTheme(currentDate) {
     const currentMonth = currentDate.getMonth();
     const currentYear = currentDate.getFullYear();
     const currentDayOfMonth = currentDate.getDate();
     const currentHourOfDay = currentDate.getHours();
+
     let bestMatch = null;
     let highestSpecificityScore = -1;
 
-    colorPalettes.forEach((palette) => {
-      if (palette.fixed) {
-        let matches = true;
-        let specificityScore = 0;
-        if (palette.monthRange) {
-          const [startMonth, endMonth] = palette.monthRange;
-          if (currentMonth < startMonth || currentMonth > endMonth) {
-            matches = false;
-          } else {
-            specificityScore += 1;
-          }
-        }
-        if (matches) {
-          if (palette.lastDaysOfMonth !== -1 && palette.lastDaysOfMonth !== null) {
-            const totalDaysInMonth = getDaysInMonth(currentYear, currentMonth);
-            const startDayForRange = totalDaysInMonth - palette.lastDaysOfMonth + 1;
-            if (currentDayOfMonth < startDayForRange || currentDayOfMonth > totalDaysInMonth) {
-              matches = false;
-            } else {
-              specificityScore += 4;
-            }
-          } else if (palette.dayRange) {
-            const [startDay, endDay] = palette.dayRange;
-            if (currentDayOfMonth < startDay || currentDayOfMonth > endDay) {
-              matches = false;
-            } else {
-              specificityScore += 4;
-            }
-          }
-        }
-        if (matches && palette.hourRange) {
-          const [startHour, endHour] = palette.hourRange;
-          if (currentHourOfDay < startHour || currentHourOfDay > endHour) {
-            matches = false;
-          } else {
-            specificityScore += 8;
-          }
-        }
-        if (matches && specificityScore > highestSpecificityScore) {
-          highestSpecificityScore = specificityScore;
-          bestMatch = palette;
+    seasonalPalettes.forEach((palette) => {
+      let matches = true;
+      let specificityScore = 0;
+
+      // 1. Validación por rango de meses (0 - 11)
+      if (palette.monthRange) {
+        const [startMonth, endMonth] = palette.monthRange;
+        if (currentMonth < startMonth || currentMonth > endMonth) {
+          matches = false;
+        } else {
+          specificityScore += 1;
         }
       }
+
+      // 2. Validación por días (últimos días del mes o rango de días específico)
+      if (matches) {
+        if (palette.lastDaysOfMonth !== -1 && palette.lastDaysOfMonth !== null) {
+          const totalDaysInMonth = getDaysInMonth(currentYear, currentMonth);
+          const startDayForRange = totalDaysInMonth - palette.lastDaysOfMonth + 1;
+
+          if (currentDayOfMonth < startDayForRange || currentDayOfMonth > totalDaysInMonth) {
+            matches = false;
+          } else {
+            specificityScore += 4;
+          }
+        } else if (palette.dayRange) {
+          const [startDay, endDay] = palette.dayRange;
+          if (currentDayOfMonth < startDay || currentDayOfMonth > endDay) {
+            matches = false;
+          } else {
+            specificityScore += 4;
+          }
+        }
+      }
+
+      // 3. Validación por rango de horas (0 - 23)
+      if (matches && palette.hourRange) {
+        const [startHour, endHour] = palette.hourRange;
+        if (currentHourOfDay < startHour || currentHourOfDay > endHour) {
+          matches = false;
+        } else {
+          specificityScore += 8;
+        }
+      }
+
+      // Selecciona el tema con mayor especificidad si hay múltiples coincidencias
+      if (matches && specificityScore > highestSpecificityScore) {
+        highestSpecificityScore = specificityScore;
+        bestMatch = palette;
+      }
     });
+
     return bestMatch;
   }
 
-  function getEffectivePalettes(viewportTarget, includeUrlAvailable = false) {
-    return colorPalettes
-      .filter(p =>
-        !p.fixed &&
-        p.viewportTarget === viewportTarget &&
-        (p.availability?.availableByDefault || (includeUrlAvailable && p.availability?.availableByUrl))
-      )
-      .sort((a, b) => (a.availability?.defaultOrder || 999) - (b.availability?.defaultOrder || 999));
-  }
-
-  function updateUrlParameter(key, value) {
-    const url = new URL(window.location);
-    if (value) {
-      url.searchParams.set(key, value);
-    } else {
-      url.searchParams.delete(key);
-    }
-    window.history.replaceState({}, '', url);
-  }
-
-  function renderUrlThemes() {
-    urlThemeButtonsContainer.innerHTML = '';
-    const urlAvailableThemes = colorPalettes.filter(p => p.availability?.availableByUrl && p.viewportTarget === 'desktop');
-    urlAvailableThemes.sort((a, b) => (a.availability?.urlOrder || 999) - (b.availability?.urlOrder || 999));
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentTemaUrl = urlParams.get('tema'); 
-    const isOffParamPresent = urlParams.get('off') === 'true';
-
-    urlAvailableThemes.forEach(theme => {
-      const button = document.createElement('button');
-      button.textContent = theme.name;
-      button.classList.add('theme-url-btn');
-      button.dataset.urlOrder = theme.availability.urlOrder;
-      
-      const isActiveByUrl = currentTemaUrl && parseInt(currentTemaUrl) === theme.availability.urlOrder;
-      const isActiveByCurrentTheme = currentPalette && currentPalette.className === theme.className;
-
+  /**
+   * Comprueba la fecha actual y aplica o limpia la clase CSS correspondiente.
+   */
+  function applyDateTheme() {
+    try {
       const currentDate = new Date();
-      const activeFixedTheme = getMatchingFixedTheme(currentDate, isOffParamPresent);
+      const matchedTheme = getMatchingDateTheme(currentDate);
 
-      if ((isActiveByUrl || isActiveByCurrentTheme) && !activeFixedTheme) {
-        button.classList.add('active');
-      }
-      urlThemeButtonsContainer.appendChild(button);
-    });
-  }
-
-  function checkViewportAndThemes() {
-    const currentDate = new Date();
-    const urlParams = new URLSearchParams(window.location.search);
-    const disableFixedThemes = urlParams.get("off") === 'true';
-    let resolvedPalette = null;
-
-    const isDesktopViewport = window.innerWidth >= 1280;
-    const shouldShowMenu = isDesktopViewport;
-    
-    const isFixedThemeConfiguredForDate = getMatchingFixedTheme(currentDate, false) !== null;
-
-    if (shouldShowMenu && isFixedThemeConfiguredForDate) {
-        seasonalThemeSection.style.display = 'flex';
-        seasonalThemeToggle.checked = !disableFixedThemes; 
-    } else {
-        seasonalThemeSection.style.display = 'none';
-        seasonalThemeToggle.checked = false;
-    }
-
-    if (shouldShowMenu) {
-        urlThemesSection.style.display = 'block';
-    } else {
-        urlThemesSection.style.display = 'none';
-    }
-
-    const initialLightDarkMode =
-      localStorage.getItem("color-theme-small-viewport") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
-    const activeFixedTheme = getMatchingFixedTheme(currentDate, disableFixedThemes);
-
-    if (activeFixedTheme) {
-      resolvedPalette = activeFixedTheme;
-    } else {
-      let viewportTarget;
-      if (window.innerWidth >= 1280) {
-        viewportTarget = "desktop";
-      } else if (window.innerWidth >= 1024) {
-        viewportTarget = "laptop";
-      } else {
-        removeAllThemeClasses();
-        applyLightDarkMode(initialLightDarkMode, false);
-        footerThemeCredit.textContent = "";
-        return;
-      }
-
-      const relevantPalettes = getEffectivePalettes(viewportTarget, true);
-      const temaParam = urlParams.get("tema"); 
-      if (temaParam && !isNaN(parseInt(temaParam))) {
-        const requestedUrlOrder = parseInt(temaParam);
-        const selectedThemeFromUrl = relevantPalettes.find(
-          (p) => p.availability?.availableByUrl && p.availability?.urlOrder === requestedUrlOrder
-        );
-        if (selectedThemeFromUrl) {
-          resolvedPalette = selectedThemeFromUrl;
-        }
-      }
-
-      if (!resolvedPalette) {
-        const lastSelectedPaletteClassName = localStorage.getItem("lastSelectedPalette");
-        if (lastSelectedPaletteClassName) {
-          const lastSelectedPalette = relevantPalettes.find(
-            (p) => p.className === lastSelectedPaletteClassName
-          );
-          if (lastSelectedPalette) {
-            resolvedPalette = lastSelectedPalette;
-          }
-        }
-      }
-
-      if (!resolvedPalette) {
-        const defaultPalettes = relevantPalettes.filter(p => p.availability?.availableByDefault);
-        if (defaultPalettes.length > 0) {
-          resolvedPalette = defaultPalettes[0];
-        }
-      }
-    }
-
-    if (resolvedPalette) {
-      applyPalette(resolvedPalette, false);
-    } else {
       removeAllThemeClasses();
-      footerThemeCredit.textContent = "";
-      applyLightDarkMode(initialLightDarkMode, false);
-    }
 
-    if (shouldShowMenu) renderUrlThemes();
+      if (matchedTheme) {
+        htmlElement.classList.add(matchedTheme.className);
+      }
+    } catch (error) {
+      console.error("Error al evaluar o aplicar el tema por fecha:", error);
+    }
   }
 
-  paletteToggleBtn.addEventListener("click", () => {
-    if (window.innerWidth < 1024) return;
-    const currentDate = new Date();
-    const urlParams = new URLSearchParams(window.location.search);
-    const disableFixedThemes = urlParams.get("off") === 'true';
-    if (getMatchingFixedTheme(currentDate, disableFixedThemes) && !disableFixedThemes) return;
-
-    const viewportTarget = window.innerWidth >= 1280 ? "desktop" : "laptop";
-    const palettesToCycle = getEffectivePalettes(viewportTarget, false);
-    if (palettesToCycle.length === 0) return;
-
-    let currentIndex = palettesToCycle.findIndex(p => p.className === currentPalette?.className);
-    const nextIndex = (currentIndex + 1) % palettesToCycle.length;
-    const nextPalette = palettesToCycle[nextIndex];
-    applyPalette(nextPalette, true);
-
-    updateUrlParameter('tema', null);
-    checkViewportAndThemes(); 
-  });
-
-  themeToggleBtn.addEventListener("click", () => {
-    const currentTheme = htmlElement.classList.contains("dark") ? "dark" : "light";
-    applyLightDarkMode(currentTheme === "dark" ? "light" : "dark");
-  });
-
-  seasonalThemeToggle.addEventListener('change', () => {
-    if (seasonalThemeToggle.checked) { 
-      updateUrlParameter('off', null); 
-    } else { 
-      updateUrlParameter('off', 'true'); 
-    }
-    checkViewportAndThemes();
-  });
-
-  urlThemesSection.addEventListener('click', (event) => {
-    const clickedButton = event.target.closest('.theme-url-btn');
-    if (clickedButton && !clickedButton.classList.contains('clear-url-theme-btn')) { 
-      const urlOrder = clickedButton.dataset.urlOrder;
-      updateUrlParameter('tema', urlOrder); 
-      checkViewportAndThemes();
-    }
-  });
-
-  checkViewportAndThemes();
-  window.addEventListener("resize", checkViewportAndThemes);
+  // Ejecución inicial al cargar el DOM
+  applyDateTheme();
 });

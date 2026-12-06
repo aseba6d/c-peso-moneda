@@ -1,305 +1,328 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Monedas por Peso</title>
-    <meta name="description"
-        content="Una herramienta sencilla para calcular la cantidad y el el valor de las monedas según su peso total.">
-    <meta name="author" content="asebabd">
-    <meta name="robots" content="index, follow, nosnippet, noarchive, noimageindex">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/themes-laptop.css" media="(min-width: 1024px)">
-    <link rel="stylesheet" href="css/themes-desktop.css" media="(min-width: 1280px)">
-    <link rel="stylesheet" href="css/themes-desktop-fixed-url.css" media="(min-width: 1280px)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contadora de Monedas por Peso</title>
+  <meta name="description" content="Una herramienta sencilla para contar las monedas según su peso total.">
+  <meta name="author" content="asebabd">
+  <meta name="robots" content="index, follow, nosnippet, noarchive, noimageindex">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles_themes.css">
 </head>
 
 <body>
-    <div id="settings-container">
-        <button id="settings-btn" aria-label="Abrir menú de configuración">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960"
-                fill="currentColor">
-                <path
-                    d="m419-137-14-110.5q-21.5-6-47.75-20.25T314-298l-101 43-61.5-108 88-66q-2.5-12-3.75-24.5T234.5-479q0-10.5 1.5-23.25l3.5-29.75-88-66L213-703.5 314-661q19.5-16.5 43-30.25t47-21.25l15-111h122.5l14 111.5q26 9 45.75 20.75T642-661l105.5-42.5L809-598l-93.5 70q3.5 14 4.25 25t.75 23q0 10.5-1 22t-4 28l91 67L745-255l-103-44.5q-20.5 18-41 30.5t-45.5 20.5l-14 111.5H419Zm58-257.5q36 0 60.75-24.75T562.5-480q0-36-24.75-60.75T477-565.5q-36 0-60.75 24.75T391.5-480q0 36 24.75 60.75T477-394.5Z" />
-            </svg>
+
+  <div id="Balanza">
+    <svg viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <filter id="prefix__a">
+          <feOffset dy="-10" />
+          <feGaussianBlur stdDeviation="2" result="offset-blur" />
+          <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse" />
+          <feFlood flood-color="#000" flood-opacity=".55" result="color" />
+          <feComposite operator="in" in="color" in2="inverse" result="shadow" />
+          <feComposite in="shadow" in2="SourceGraphic" />
+        </filter>
+        <linearGradient id="line_Gradient" class="mon_10" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="var(--Stop-Color-1)" />
+          <stop offset="20%" stop-color="var(--Stop-Color-2)" />
+          <stop offset="70%" stop-color="var(--Stop-Color-3)" />
+          <stop offset="73%" stop-color="var(--Stop-Color-4)" />
+          <stop offset="80%" stop-color="var(--Stop-Color-3)" />
+          <stop offset="100%" stop-color="var(--Stop-Color-1)" />
+        </linearGradient>
+      </defs>
+      <g stroke-linecap="round" stroke-width="2" stroke-linejoin="round">
+        <g stroke="#818285">
+          <path d="M20 295h360c10 0 10 20 0 20h-360c-10 0 -10-20 0-20z" fill="#d1d5db" filter="url(#prefix__a)" />
+          <path d="M65 315h270v15h-270z" fill="#999da4" filter="url(#prefix__a)" />
+        </g>
+        <g fill="#6b7280" stroke="#818285" filter="url(#prefix__a)">
+          <path d="M35 420h80v16q0 10,-10 10h-60q-10 0-10-10z M285 420h80v16q0 10-10 10h-60q-10 0-10-10z" />
+          <path d="M185 105h30v190h-30z" />
+        </g>
+        <g filter="url(#prefix__a)" id="Balanza_color">
+          <path d="M60 5 h280 q10 0 10 10 v80 q0 10-10 10 h-280 q-10 0-10 -10 v-80 q0 -10 10 -10 z" />
+          <path d="M35 330h330q5 0 10 10l20 70q0 5 -10 10h-370q-5 0-10 -10l20-70q0 -5 10 -10z" />
+        </g>
+      </g>
+      <g stroke-linecap="round" id="Capa_Monedas" fill="url(#line_Gradient)" stroke="black" stroke-width="1.00"
+        stroke-opacity="0.25" stroke-linejoin="round">
+        <path d="M154,280 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z" />
+        <path d="M52,280 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z" />
+        <path d="M256,280 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z
+        m0,-14 h92 q4 0 4 4 v6 q0 4 -4 4 h-92 q-4 0 -4 -4 v-6 q0 -4 4 -4  Z" />
+      </g>
+    </svg>
+  </div>
+
+  <div id="Datos_0">
+    <div id="Datos_R">
+      <div id="resultado-contenedor" class="result-container">
+        <p id="resultado-cantidad" class="result-quantity"><span id="cant_mon">0</span> <span id="Mon">$</span>
+        </p>
+        <p id="resultado-total" class="result-total">$0</p>
+      </div>
+      <div id="coin" class="modal-open-btn">
+        <div id="coin_1" class="coin"><img id="coin_Anverso" width="100%" src="img/monedas/$10-anverso.png"
+            alt="Anverso de la moneda de 10 pesos"></div>
+        <div id="coin_2" class="coin"><img id="coin_Reverso" width="100%" src="img/monedas/$10-reverso.png"
+            alt="Reverso de la moneda de 10 pesos"></div>
+        <div id="ButtonAbajo">
+          <svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'>
+            <path id="Flecha_Down" />
+          </svg>
+        </div>
+
+      </div>
+      <div id="Entradas">
+        <div id="ButtonMenos">
+          <svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'>
+            <path d='M75 25 L25 50 L75 75 ' fill='none' stroke='currentcolor' stroke-width='10' />
+          </svg>
+        </div>
+        <div class="input-group">
+          <input id="input-peso" type="number" min="0" max="99999.9999" maxlength="10" step="3.5" placeholder="Ingresar peso"
+            class="input-peso">
+          <span id="input-adornment" class="input-adornment">g</span>
+        </div>
+        <div id="ButtonMas">
+          <svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'>
+            <path d='M25 25 L75 50 L25 75 ' fill='none' stroke='currentcolor' stroke-width='10' />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="Modal_mon" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Seleccionar Denominación:</h2>
+        <button id="close-modal-btn" class="modal-close-btn">
+          <svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'>
+            <path d='M25 25 L75 75 M75 25 L25 75 ' fill='none' stroke='currentcolor' stroke-width='10' />
+          </svg>
         </button>
-        <div id="settings-dropdown">
-            <div class="settings-columns">
-                <div class="settings-right-column">
-                    <div class="settings-section">
-                        <h3>Modalidad de Cálculo</h3>
-                        <label>
-                            <input type="radio" name="calculation-method" value="weight-to-value" class="sr-only"
-                                checked>
-                            <span class="custom-control"></span>
-                            Peso a Cantidad/$
-                        </label>
-                        <label>
-                            <input type="radio" name="calculation-method" value="value-to-weight" class="sr-only">
-                            <span class="custom-control"></span>
-                            $ a Cantidad/Peso
-                        </label>
-                        <label>
-                            <input type="radio" name="calculation-method" value="quantity-to-value" class="sr-only">
-                            <span class="custom-control"></span>
-                            Cantidad a $/Peso
-                        </label>
-                    </div>
-                    <div class="settings-section">
-                        <h3>Monedas Visibles</h3>
-                        <label><input type="checkbox" class="coin-visibility-toggle sr-only" value="1"><span
-                                class="custom-control"></span> $1</label>
-                        <label><input type="checkbox" class="coin-visibility-toggle sr-only" value="5"><span
-                                class="custom-control"></span> $5</label>
-                        <label disabled><input type="checkbox" class="coin-visibility-toggle sr-only" value="10" checked
-                                disabled><span class="custom-control"></span>
-                            $10</label>
-                        <label disabled><input type="checkbox" class="coin-visibility-toggle sr-only" value="50" checked
-                                disabled><span class="custom-control"></span>
-                            $50</label>
-                        <label disabled><input type="checkbox" class="coin-visibility-toggle sr-only" value="100"
-                                checked disabled><span class="custom-control"></span> $100
-                            (Nueva)</label>
-                        <label><input type="checkbox" class="coin-visibility-toggle sr-only" value="100-100y"><span
-                                class="custom-control"></span> $100 (100
-                            años)</label>
-                        <label><input type="checkbox" class="coin-visibility-toggle sr-only" value="100-antigua"
-                                checked><span class="custom-control"></span> $100
-                            (Antigua)</label>
-                        <label disabled><input type="checkbox" class="coin-visibility-toggle sr-only" value="500"
-                                checked disabled><span class="custom-control"></span>
-                            $500</label>
-                    </div>
-                </div>
-                <div class="settings-left-column">
-                    <div class="settings-section">
-                        <h3>Temas</h3>
-                        <div class="appearance-controls">
-                            <button id="palette-toggle-btn" class="theme-toggle-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 -960 960 960"
-                                    fill="currentColor">
-                                    <path
-                                        d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z" />
-                                </svg>
-                            </button>
-                            <button id="theme-toggle" class="theme-toggle-btn">
-                                <svg id="theme-toggle-dark-icon" fill="currentColor" viewBox="0 0 20 20">
-                                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                                </svg>
-                                <svg xmlns="http://www.w3.org/2000/svg" id="theme-toggle-light-icon" fill="currentColor"
-                                    viewBox="0 -960 960 960">
-                                    <path
-                                        d="M467.5-739.5V-865H493v125.5h-25.5ZM672-654l-17.5-17 87.5-91 19.5 18.5L672-654Zm67.5 186.5V-493H865v25.5H739.5Zm-272 372V-220H493v124.5h-25.5Zm-177-559L198-742l20.5-18 88.5 88-16.5 17.5Zm451.5 457L655-289l17.5-16.5 88 87.5-18.5 20.5Zm-646.5-270V-493H221v25.5H95.5ZM217-198l-17-20 87.5-87.5 8.5 9.48 10 9.02-89 89Zm263.29-95.5q-77.79 0-132.29-54.35-54.5-54.36-54.5-132 0-77.65 54.35-132.4 54.36-54.75 132-54.75 77.65 0 132.4 54.46Q667-558.09 667-480.29q0 77.79-54.46 132.29-54.45 54.5-132.25 54.5Z" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="settings-section" id="seasonal-theme-section">
-                        <h3>Tema Temporada</h3>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="seasonal-theme-toggle">
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-                    <div class="settings-section" id="url-themes-section">
-                        <h3>Lista Temas</h3>
-                        <div class="theme-url-buttons-container">
-                        </div>
-                    </div>
-                </div>
+      </div>
+      <div class="modal-body">
+        <label class="coin-option">
+          <input type="radio" name="moneda" value="3.5" data-denominacion="10" data-coin-id="10" class="sr-only"
+            checked>
+          <div class="coin-info">
+            <span class="coin-denomination">$10</span>
+            <div class="coin-images">
+              <div class="flippable-coin">
+                <img src="img/monedas/$10-anverso.png" alt="Anverso de la moneda de 10 pesos"
+                  class="coin-face coin-front">
+                <img src="img/monedas/$10-reverso.png" alt="Reverso de la moneda de 10 pesos"
+                  class="coin-face coin-back">
+              </div>
             </div>
-        </div>
-    </div>
-    <div class="calculator-container">
-        <header class="header">
-            <h1 class="title">Calculadora de Monedas</h1>
-        </header>
-        <main class="main-content">
-            <section aria-labelledby="peso-legend">
-                <fieldset class="fieldset">
-                    <legend id="peso-legend" class="legend">Entrada</legend>
-                    <div class="input-group">
-                        <input id="input-peso" type="number" min="0" step="any" placeholder="0" class="input-peso">
-                        <span id="input-adornment" class="input-adornment">g</span>
-                    </div>
-                </fieldset>
-            </section>
-            <section aria-labelledby="denominacion-legend">
-                <fieldset class="fieldset">
-                    <legend id="denominacion-legend" class="legend">Denominación</legend>
-                    <button id="open-modal-btn" type="button" class="select-coin-btn">
-                        <span id="selected-coin-text">$10</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="arrow-icon" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                </fieldset>
-            </section>
-            <section aria-labelledby="total-legend">
-                <fieldset class="fieldset-total">
-                    <legend id="total-legend" class="legend">Total</legend>
-                    <div id="resultado-contenedor" class="result-container">
-                        <p id="resultado-cantidad" class="result-quantity">0 monedas</p>
-                        <p id="resultado-total" class="result-total">$0</p>
-                    </div>
-                </fieldset>
-            </section>
-        </main>
-        <footer class="footer">
-            <span class="footer-left" id="footer-author-text">asebabd</span>
-            <span class="footer-right" id="footer-theme-credit"></span>
-        </footer>
-    </div>
-    <div class="corner-decoration"></div>
-    <div id="denominacion-modal" class="modal">
-        <div class="modal-content">
-            <header class="modal-header">
-                <h2 class="modal-title">Seleccionar Moneda</h2>
-                <button id="close-modal-btn" class="modal-close-btn">&times;</button>
-            </header>
-            <div class="modal-body">
-                <label class="coin-option" data-coin-id="1">
-                    <input type="radio" name="moneda" value="0.7" data-denominacion="1" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$1</span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$1-anverso.png" alt="Anverso de la moneda de 1 peso"
-                                    class="coin-face coin-front">
-                                <img src="img/monedas/$1-reverso.png" alt="Reverso de la moneda de 1 peso"
-                                    class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="5">
-                    <input type="radio" name="moneda" value="2.2" data-denominacion="5" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$5</span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$5-anverso.png" alt="Anverso de la moneda de 5 pesos"
-                                    class="coin-face coin-front">
-                                <img src="img/monedas/$5-reverso.png" alt="Reverso de la moneda de 5 pesos"
-                                    class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="10">
-                    <input type="radio" name="moneda" value="3.5" data-denominacion="10" class="sr-only" checked>
-                    <div class="coin-info">
-                        <span class="coin-denomination">$10</span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$10-anverso.png" alt="Anverso de la moneda de 10 pesos"
-                                    class="coin-face coin-front">
-                                <img src="img/monedas/$10-reverso.png" alt="Reverso de la moneda de 10 pesos"
-                                    class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="50">
-                    <input type="radio" name="moneda" value="6.988" data-denominacion="50" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$50</span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$50-anverso.png" alt="Anverso de la moneda de 50 pesos"
-                                    class="coin-face coin-front">
-                                <img src="img/monedas/$50-reverso.png" alt="Reverso de la moneda de 50 pesos"
-                                    class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="100">
-                    <input type="radio" name="moneda" value="7.56" data-denominacion="100" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$100</span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$100-anverso.png" alt="Anverso de la moneda de 100 pesos"
-                                    class="coin-face coin-front">
-                                <img src="img/monedas/$100-reverso.png" alt="Reverso de la moneda de 100 pesos"
-                                    class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="100-100y">
-                    <input type="radio" name="moneda" value="7.56" data-denominacion="100 (100 años)" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$100 <span class="coin-denomination-small">(100
-                                años)</span></span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$100-anverso-centenario.png"
-                                    alt="Anverso de la moneda de 100 pesos Centenario" class="coin-face coin-front">
-                                <img src="img/monedas/$100-reverso-centenario.png"
-                                    alt="Reverso de la moneda de 100 pesos Centenario" class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="100-100y-combo">
-                    <input type="radio" name="moneda" value="7.56" data-denominacion="100 / 100 años" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$100 <span class="coin-denomination-small">(100/100
-                                años)</span></span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$100-anverso.png" alt="Anverso de la moneda de 100 pesos"
-                                    class="coin-face coin-front">
-                                <img src="img/monedas/$100-reverso.png" alt="Reverso de la moneda de 100 pesos"
-                                    class="coin-face coin-back">
-                            </div>
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$100-anverso-centenario.png"
-                                    alt="Anverso de la moneda de 100 pesos Centenario" class="coin-face coin-front">
-                                <img src="img/monedas/$100-reverso-centenario.png"
-                                    alt="Reverso de la moneda de 100 pesos Centenario" class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="100-antigua">
-                    <input type="radio" name="moneda" value="8.9554" data-denominacion="100 (Antigua)" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$100 <span
-                                class="coin-denomination-small">(Antigua)</span></span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$100-anverso-antigua.png"
-                                    alt="Anverso de la moneda de 100 pesos antigua" class="coin-face coin-front">
-                                <img src="img/monedas/$100-reverso-antigua.png"
-                                    alt="Reverso de la moneda de 100 pesos antigua" class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
-                <label class="coin-option" data-coin-id="500">
-                    <input type="radio" name="moneda" value="6.505" data-denominacion="500" class="sr-only">
-                    <div class="coin-info">
-                        <span class="coin-denomination">$500</span>
-                        <div class="coin-images">
-                            <div class="flippable-coin">
-                                <img src="img/monedas/$500-anverso.png" alt="Anverso de la moneda de 500 pesos"
-                                    class="coin-face coin-front">
-                                <img src="img/monedas/$500-reverso.png" alt="Reverso de la moneda de 500 pesos"
-                                    class="coin-face coin-back">
-                            </div>
-                        </div>
-                    </div>
-                </label>
+          </div>
+        </label>
+        <label class="coin-option">
+          <input type="radio" name="moneda" value="6.988" data-denominacion="50" data-coin-id="50" class="sr-only">
+          <div class="coin-info">
+            <span class="coin-denomination">$50</span>
+            <div class="coin-images">
+              <div class="flippable-coin">
+                <img src="img/monedas/$50-anverso.png" alt="Anverso de la moneda de 50 pesos"
+                  class="coin-face coin-front">
+                <img src="img/monedas/$50-reverso.png" alt="Reverso de la moneda de 50 pesos"
+                  class="coin-face coin-back">
+              </div>
             </div>
-        </div>
+          </div>
+        </label>
+        <label class="coin-option">
+          <input type="radio" name="moneda" value="7.56" data-denominacion="100" data-coin-id="100" class="sr-only">
+          <div class="coin-info">
+            <span class="coin-denomination">$100</span>
+            <div class="coin-images">
+              <div class="flippable-coin">
+                <img src="img/monedas/$100-anverso.png" alt="Anverso de la moneda de 100 pesos"
+                  class="coin-face coin-front">
+                <img src="img/monedas/$100-reverso.png" alt="Reverso de la moneda de 100 pesos"
+                  class="coin-face coin-back">
+              </div>
+            </div>
+          </div>
+        </label>
+        <label class="coin-option">
+          <input type="radio" name="moneda" value="8.9554" data-denominacion="100" data-coin-id="100-antigua"
+            class="sr-only">
+          <div class="coin-info">
+            <span class="coin-denomination">$100 <span class="coin-denomination-small">(Antigua)</span></span>
+            <div class="coin-images">
+              <div class="flippable-coin">
+                <img src="img/monedas/$100-antigua-anverso.png" alt="Anverso de la moneda de 100 pesos antigua"
+                  class="coin-face coin-front">
+                <img src="img/monedas/$100-antigua-reverso.png" alt="Reverso de la moneda de 100 pesos antigua"
+                  class="coin-face coin-back">
+              </div>
+            </div>
+          </div>
+        </label>
+        <label class="coin-option">
+          <input type="radio" name="moneda" value="6.505" data-denominacion="500" data-coin-id="500" class="sr-only">
+          <div class="coin-info">
+            <span class="coin-denomination">$500</span>
+            <div class="coin-images">
+              <div class="flippable-coin">
+                <img src="img/monedas/$500-anverso.png" alt="Anverso de la moneda de 500 pesos"
+                  class="coin-face coin-front">
+                <img src="img/monedas/$500-reverso.png" alt="Reverso de la moneda de 500 pesos"
+                  class="coin-face coin-back">
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
     </div>
-    <script src="js/themes.js"></script>
-    <script src="js/calculator.js"></script>
+  </div>
+
+  <script>
+    // Referencias del DOM
+    const radios = document.querySelectorAll('input[name="moneda"]');
+    const pesoInput = document.getElementById('input-peso');
+    const cantidadResult = document.getElementById('cant_mon');
+    const totalResult = document.getElementById('resultado-total');
+    const btnMas = document.getElementById('ButtonMas');
+    const btnMenos = document.getElementById('ButtonMenos');
+    const coinAnverso = document.getElementById('coin_Anverso');
+    const coinReverso = document.getElementById('coin_Reverso');
+    const openModalBtn = document.getElementById('coin');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modal = document.getElementById('Modal_mon');
+    const colorCoin = document.getElementById('line_Gradient');
+
+    // Formateador de moneda local (Peso Chileno / Enteros con separador de miles)
+    const currencyFormatter = new Intl.NumberFormat('es-CL', {
+      style: 'currency',
+      currency: 'CLP',
+      maximumFractionDigits: 0
+    });
+
+    function calculadora() {
+      const monedaSeleccionada = document.querySelector('input[name="moneda"]:checked');
+
+      if (!monedaSeleccionada) {
+        cantidadResult.textContent = "0";
+        totalResult.textContent = currencyFormatter.format(0);
+        return;
+      }
+
+      const pesoIngresado = parseFloat(pesoInput.value);
+      const pesoUnitario = parseFloat(monedaSeleccionada.value);
+      const valorNumerico = parseInt(monedaSeleccionada.dataset.denominacion, 10);
+
+      const pesoTotal = Number.isNaN(pesoIngresado) || pesoIngresado < 0 ? 0 : pesoIngresado;
+      const cantidadMonedas = pesoUnitario > 0 ? Math.round(pesoTotal / pesoUnitario) : 0;
+      const total = Number.isNaN(valorNumerico) ? 0 : cantidadMonedas * valorNumerico;
+
+      cantidadResult.textContent = `${cantidadMonedas}`;
+      totalResult.textContent = currencyFormatter.format(total);
+    }
+
+    function obtenerDecimales(step) {
+      if (!Number.isFinite(step) || step <= 0) return 0;
+      const textoStep = step.toString();
+      if (textoStep.includes('e-')) {
+        return parseInt(textoStep.split('e-')[1], 10);
+      }
+      const partes = textoStep.split('.');
+      return partes[1] ? partes[1].length : 0;
+    }
+
+    function actualizarPeso() {
+      const valorInput = parseFloat(pesoInput.step);
+      const MAX_PESO = parseFloat(pesoInput.max) || 99999.9999;
+      const MAX_LENGTH = parseInt(pesoInput.getAttribute('maxlength'), 10) || 10;
+      const maxDecimales = obtenerDecimales(valorInput);
+
+      // 1. Limitar a máximo de caracteres en el texto ingresado
+      let valorTexto = pesoInput.value;
+      if (valorTexto.length > MAX_LENGTH) {
+        valorTexto = valorTexto.slice(0, MAX_LENGTH);
+        pesoInput.value = valorTexto;
+      }
+
+      // 2. Ajustar decimales según valorInput (step) si hay punto decimal
+      valorTexto = pesoInput.value;
+      if (valorTexto.includes('.')) {
+        const [entera, decimal] = valorTexto.split('.');
+        if (decimal.length > maxDecimales) {
+          const recortado = maxDecimales > 0 ? `${entera}.${decimal.slice(0, maxDecimales)}` : entera;
+          pesoInput.value = recortado.slice(0, MAX_LENGTH);
+        }
+      }
+
+      // 3. Limitar el valor numérico máximo a 9999 (aplica con o sin decimales)
+      const numeroActual = parseFloat(pesoInput.value);
+      if (!isNaN(numeroActual) && numeroActual > MAX_PESO) {
+        pesoInput.value = String(MAX_PESO);
+      }
+
+      calculadora();
+    }
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        pesoInput.step = radio.value;
+        coinAnverso.src = `img/monedas/$${radio.dataset.coinId}-anverso.png`;
+        coinReverso.src = `img/monedas/$${radio.dataset.coinId}-reverso.png`;
+        coinAnverso.alt = `Anverso de la moneda de ${radio.dataset.denominacion} pesos`;
+        coinReverso.alt = `Reverso de la moneda de ${radio.dataset.denominacion} pesos`;
+        colorCoin.setAttribute('class', `mon_${radio.dataset.coinId}`);
+        calculadora();
+        setTimeout(() => modal.classList.remove('is-open'), 150);
+      });
+    });
+
+    // 1. Cuando el usuario escribe o cambia el input directamente
+    pesoInput.addEventListener('input', actualizarPeso);
+
+    // 2. Cuando el usuario hace clic en el botón "+"
+    btnMas.addEventListener('click', () => {
+      pesoInput.stepUp();
+      actualizarPeso();
+    });
+
+    // 3. Cuando el usuario hace clic en el botón "-"
+    btnMenos.addEventListener('click', () => {
+      pesoInput.stepDown();
+      actualizarPeso();
+    });
+
+    openModalBtn.addEventListener('click', () => modal.classList.add('is-open'));
+    closeModalBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('is-open');
+    });
+  </script>
+  <script src="js/themes.js"></script>
+
 </body>
 
 </html>
