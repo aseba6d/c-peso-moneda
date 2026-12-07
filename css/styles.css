@@ -406,7 +406,7 @@ input[type=number] {
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.625rem;
-    overflow: none;
+    overflow: hidden;
     background-color: transparent;
     border-bottom-left-radius: 0.75rem;
     border-bottom-right-radius: 0.75rem;
